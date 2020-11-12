@@ -9,7 +9,7 @@ NFTs are unitis of value whose value exists only between a sender and a receiver
 - they can be assimilated to ERC20 Tokens on Ethereum Blockchain
 - or in the case of blockchain such as Uniris, each user who make the ecosystem live will be able to obtain vouchers to pay for miners or as a bonus for email storage and thus increase the volicity of the system.
 
-## Sending NFT
+## Send a NFT
 
 Our transaction data structure support this feature natively.
 - Data
@@ -20,13 +20,13 @@ Because Uniris rely on an UTXO model, the integration is seamless without to req
 
 As any transaction contains its last balance of assets (into the ValidationStamp): UCOs, NFTs, Stocks
 
-## Declare NFT
+## Create and initialize a NFT
 
 To be able to define a NFT, a specific transaction type "NFT" is created to help the miners to identify the behavior to apply on top of this transactions.
 This transaction requires a specific information in the **Data/Content** part of the transaction:
 ```
 # Required by the miners to allocate the funds (UTXO)
-# XXX represents the number of token to allocate
+# XXX represents the number of tokens to allocate
 Initial Supply: XXX
 
 # Use for client applications to display nicely the name of the token
