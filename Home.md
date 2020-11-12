@@ -1,1 +1,1 @@
-Welcome to the uniris-node wiki!
+Welcome to the Uniris Network Wiki
