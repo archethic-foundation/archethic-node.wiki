@@ -15,4 +15,4 @@ element. The network has a reserve of one third of the tokens (with progressive 
 
   We can leverage NFT/UCO to reward contributions and make them usable in the network governance itself to incentive people to enhance our protocol.
 
-# TODO: provide schemas and more details on the integration
+### TODO: provide schemas and more details on the integration
