@@ -30,7 +30,7 @@ This transaction requires a specific information in the **Data/Content** part of
 initial supply: XXX
 
 # Use for client applications to display nicely the name of the token
-Name: My NFT
+name: My NFT
 
 # More additional informations (free)
 ```
