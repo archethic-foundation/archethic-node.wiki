@@ -27,7 +27,7 @@ This transaction requires a specific information in the **Data/Content** part of
 ```
 # Required by the miners to allocate the funds (UTXO)
 # XXX represents the number of tokens to allocate
-Initial Supply: XXX
+initial supply: XXX
 
 # Use for client applications to display nicely the name of the token
 Name: My NFT
