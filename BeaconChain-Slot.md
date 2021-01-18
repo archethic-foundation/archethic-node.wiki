@@ -68,3 +68,7 @@ Few checks can be performed:
 - Ensure the atomic commitment is respected (all validation signed used the same content and fetch the public keys from the involved nodes)
 
 If the beacon slot received already exists, the longest chain of validation will be use. (as more validation matters the most)
+
+Summary Storage Pools will gather beacon slots to store locally with a TTL defined (ie. 1 week) to not overload the nodes during time. 
+A dedicated table can be use for this specific purpose.
+By keeping those few times, the `Prediction` module would have data to work on.
