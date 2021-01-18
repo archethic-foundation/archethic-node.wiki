@@ -1,0 +1,69 @@
+Uniris's BeaconChain behaves a bit differently than the Uniris's TransactionChain as its main purpose is to gather information from shards and try to re-synchronize in a single accessible synthesis. 
+
+To provide a scalable way to inform and gather information, some data structure changes.
+In fact to efficiently store and transmit those information during the day, the beacon chain is based on the principle of `Slot` (think of it like block) which will gather the transaction information for a given time interval.
+
+# Data Structure
+
+A Beacon Slot can be represented in that way
+
+```
++-----------------------------------+
+|                                   |
+|    Beacon Slot 2020/10/09 2:00    |
+|                                   |
++-----------------+-----------------+
+|                 |                 |
+|    Signature    |  Previous Hash  |
+|                 |                 |
++-----------------+-----------------+
+|                                   |
+|   Transaction #1 2020/10/09 1:54  |
+|                                   |
++-----------------------------------+
+|                                   |
+|   Transaction #2 2020/10/09 1:55  |
+|                                   |
++-----------------------------------+
+|                                   |
+|   Node availability: 110011011    |
+|                                   |
++-----------------------------------+
+|                                   |
+|   Involved nodes: 11011           |
+|                                   |
++-----------------------------------+
+|       Validation Signatures       |
++--------+--------+--------+--------+
+|        |        |        |        |
+| Sig #1 | Sig #2 | Sig #3 | Sig #4 |
+|        |        |        |        |
++--------+--------+--------+--------+
+```
+
+# Consensus & Validation Workflow
+
+To ensure a synchronized view and cryptographic valid synthesis, a consensus based on the ARCH consensus is defined but differs from the transaction chain validation workflow.
+
+Given a set of nodes `N`, those `N` nodes will exchange between each other about their beacon slot hash information (`H`) with their given signature (`S`)
+
+If the all the hashes validate the slot of the current node (`Si`) and if the signatures are valid, then the `Si` will notify the pool of storage nodes for the daily summary
+
+A resolution phase can be initiated if some conflicts are found. `Si` will request the conflicting node the detail of its Slot to diff the changes.
+
+### Missed Transactions
+
+In the case of added transactions, `Si` can request the storage nodes of the added transaction's address to check if the transaction exists and if the timestamp is right, as to check if the beacon slot should receive this information after mining (election verification). 
+
+If the transaction information is correct, `Si` can add it to its slot, and re-notify `N` about the changes (`H` + `S`).
+Otherwise the conflict node will not by included inside the involved nodes as it notified an invalid beacon slot information (`Malicious Node Detection`)
+
+# Beacon Slot receiving
+
+Once the beacon storage nodes for a given slot are sync and notify the storage nodes for the daily summary, its storage nodes should ensure the received beacon slot is valid.
+
+Few checks can be performed:
+- Ensure the previous hash and signature is valid
+- Ensure the atomic commitment is respected (all validation signed used the same content and fetch the public keys from the involved nodes)
+
+If the beacon slot received already exists, the longest chain of validation will be use. (as more validation matters the most)
