@@ -10,15 +10,16 @@ A Beacon Slot can be represented in that way
 ```
 +-----------------------------------+
 |                                   |
-|    Beacon Slot 2020/10/09 2:00    |
-|                                   |
+|           Beacon Slot             |
+|         2020/10/09 2:00           | ---> Represents a Beacon Slot regarding the interval 2020/10/09 2:00 for the subset "01"
+|              "01"                 |
 +-----------------+-----------------+
 |                 |                 |
-|    Signature    |  Previous Hash  |
-|                 |                 |
+|    Signature    |  Previous Hash  | ---> Signature: Signature of the hash of the current slot
+|                 |                 | ---> Previous Hash: Hash of the previous slot
 +-----------------+-----------------+
 |                                   |
-|   Transaction #1 2020/10/09 1:54  |
+|   Transaction #1 2020/10/09 1:54  | ---> Transaction information (Address, Timestamp, etc..)
 |                                   |
 +-----------------------------------+
 |                                   |
@@ -26,14 +27,14 @@ A Beacon Slot can be represented in that way
 |                                   |
 +-----------------------------------+
 |                                   |
-|   Node availability: 110011011    |
+|   Node availability: 110011011    | ---> P2P view of the nodes starting by the subset (i.e "01")
 |                                   |
 +-----------------------------------+
 |                                   |
-|   Involved nodes: 11011           |
+|   Involved nodes: 11011           | ---> Involved nodes in the beacon storage pool to provide signatures
 |                                   |
 +-----------------------------------+
-|       Validation Signatures       |
+|       Validation Signatures       | ---> Signatures: signature for all the involved nodes to ensure the validity of the beacon slot content
 +--------+--------+--------+--------+
 |        |        |        |        |
 | Sig #1 | Sig #2 | Sig #3 | Sig #4 |
