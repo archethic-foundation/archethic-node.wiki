@@ -32,6 +32,10 @@ In fact to efficiently store and transmit those information during the day, the 
 |                                   |
 +-----------------------------------+
 |                                   |
+|   Node metrics: 10Mb/s,9.Mb/s     | ---> P2P latencies of the nodes starting by the subset (i.e "01")
+|                                   |
++-----------------------------------+
+|                                   |
 |   Involved nodes: 11011           | ---> Involved nodes in the beacon storage pool to provide signatures
 |                                   |
 +-----------------------------------+
@@ -49,7 +53,7 @@ To ensure a synchronized view and cryptographic valid synthesis, a consensus bas
 
 Given a set of nodes `N`, those `N` nodes will exchange between each other about their beacon slot hash information (`H`) with their given signature (`S`)
 
-If the all the hashes validate the slot of the current node (`Si`) and if the signatures are valid, then the `Si` will notify the pool of storage nodes for the daily summary
+If all the hashes validate the slot of the current node (`Si`) and if the signatures are valid, then the `Si` will notify the pool of storage nodes for the daily summary
 
 A resolution phase can be initiated if some conflicts are found. `Si` will request the conflicting node the detail of its Slot to diff the changes.
 
