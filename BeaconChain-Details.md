@@ -47,6 +47,16 @@ In fact to efficiently store and transmit those information during the day, the 
 +--------+--------+--------+--------+
 ```
 
+# Information gathering
+
+## P2P View and latencies
+
+Coming soon...
+ 
+## Time synchronization
+
+Coming soon...
+
 # Consensus & Validation Workflow
 
 To ensure a synchronized view and cryptographic valid synthesis, a consensus based on the ARCH consensus is defined but differs from the transaction chain validation workflow.
