@@ -1,11 +1,12 @@
 Uniris's BeaconChain behaves a bit differently than the Uniris's TransactionChain as its main purpose is to gather information from shards and try to re-synchronize in a single accessible synthesis. 
 
-To provide a scalable way to inform and gather information, some data structure changes.
-In fact to efficiently store and transmit those information during the day, the beacon chain is based on the principle of `Slot` (think of it like block) which will gather the transaction information for a given time interval.
+To provide a scalable way to inform and gather information, new consensus and data structure must be defined.
 
 # Data Structure
 
-A Beacon Slot can be represented in that way
+The normal transaction's data structure is not relevant for this kind of need (no need origin signature, no need proof of work, etc...), so a specific data structure is defined for BeaconChain purpose.
+
+In fact to efficiently store and transmit those information during the day, the beacon chain is based on the principle of `Slot` (think of it like block) which will gather the transaction information for a given time interval.
 
 ```
 +-----------------------------------+
