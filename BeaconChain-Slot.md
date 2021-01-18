@@ -59,7 +59,7 @@ In the case of added transactions, `Si` can request the storage nodes of the add
 If the transaction information is correct, `Si` can add it to its slot, and re-notify `N` about the changes (`H` + `S`).
 Otherwise the conflict node will not by included inside the involved nodes as it notified an invalid beacon slot information (`Malicious Node Detection`)
 
-# Beacon Slot receiving
+# Summary push
 
 Once the beacon storage nodes for a given slot are sync and notify the storage nodes for the daily summary, its storage nodes should ensure the received beacon slot is valid.
 
