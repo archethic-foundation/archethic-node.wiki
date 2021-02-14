@@ -1,6 +1,6 @@
 Uniris network provides smart contracts engine leveraging a brand new concept.
 
-# Concept
+# Overview
 
 All the Uniris's smart contract don't use a compiled language but an interpreted one.
 Because it's easy to reason about in term of implementation and making interpretation transparent and clear of what a node is currently running.
@@ -20,7 +20,7 @@ However, to avoid any attempts of malicious activities, smart contract must defi
 
 By default anything is forbidden, so the contract must specify which part can be updated.
 
-# Language
+# Language Specification
 
 Uniris smart contract is designed by conditions, triggers and actions.
 
@@ -37,3 +37,36 @@ end
 
 We find a inheritance condition to allow the content to be "Hello" and nothing else .
 Moreover, any time a transaction towards the contract is validated, the storage nodes of the contract will generate a transaction with a "Hello" in the content section
+
+- Conditions
+  - Inherit:
+     Fields from the transaction data can be overrided either by a direct value or by an expression which must return a boolean. If the field from the next transaction respect this rule the next transaction will be accepted.
+
+     ```
+     condition inherit,
+       content : regex_match?("hello")
+     ```
+
+  - Transaction : 
+      Expression which must validate any incoming transaction towards this smart contract.
+      
+      ```
+      condition transaction : regex_match?(content, "Hello")
+      ```
+
+- Actions: 
+   Triggered actions must be defined by the their event type (ie transaction, date time, oracle, ..) and support a set of functions to be able to generate a next transaction.
+
+   ```
+   actions triggered_by: transaction do
+
+   end
+
+   actions triggered by: datetime, at: 153636376 do
+
+   end
+   ```
+  
+   Some trigger can define some additional parameters:
+- datetime trigger require a unix timestamp to determine when a transaction must be initiated.
+- interval trigger require a cron like interval (ie: 0 * 0 0 0 0)
