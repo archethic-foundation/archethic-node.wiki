@@ -15,9 +15,9 @@ In fact to efficiently store and transmit those information during the day, the 
 |         2020/10/09 2:00           | ---> Represents a Beacon Slot regarding the interval 2020/10/09 2:00 for the subset "01"
 |              "01"                 |
 +-----------------+-----------------+
-|                 |                 |
-|    Signature    |  Previous Hash  | ---> Signature: Signature of the hash of the current slot
-|                 |                 | ---> Previous Hash: Hash of the previous slot
+|                                   |
+|           Previous Hash           | ---> Previous Hash: Hash of the previous slot
+|                                   | 
 +-----------------+-----------------+
 |                                   |
 |   Transaction #1 2020/10/09 1:54  | ---> Transaction information (Address, Timestamp, etc..)
