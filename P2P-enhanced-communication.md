@@ -1,4 +1,4 @@
-To support an efficient way of communication between nodes, Uniris Network Layer leverages few optimizations to support some back pressure and batching requests:
+To support an efficient way of communication between nodes, Uniris Network Layer leverages few optimizations:
 
 # Stream Multiplexing
 
