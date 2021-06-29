@@ -1,1 +1,1 @@
-Welcome to the Uniris Network Wiki
+Welcome to the ArchEthic Network Wiki
