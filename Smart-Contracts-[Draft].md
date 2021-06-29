@@ -1,8 +1,8 @@
-Uniris network provides smart contracts engine leveraging a brand new concept.
+ArchEthic network provides smart contracts engine leveraging a brand new concept.
 
 # Overview
 
-All the Uniris's smart contract don't use a compiled language but an interpreted one.
+ArchEthic smart contracts don't use a compiled language but an interpreted one.
 Because it's easy to reason about in term of implementation and making interpretation transparent and clear of what a node is currently running.
 
 The smart contract language aims to be simple to use, for this reason we created a language close to a specification language.
@@ -13,7 +13,7 @@ Therefore a custom DSL has been defined leveraging three concepts:
 
 To be able to provide triggerable contracts, it's up to the node to generate the transaction. 
 For this reason any transaction which should support the smart contract engine, should permit node to generate transaction on their behalf.
-So thanks to the Uniris's transaction model this is possible though the authorized keys. 
+So thanks to the ArchEthic's network transaction model this is possible though the authorized keys. 
 We have to authorize node using the storage nonce public key (known by all the nodes) to be able to decrypt the transaction seed (secret) to force transaction.
 
 However, to avoid any attempts of malicious activities, smart contract must define some condition related to the inheritance of a transaction. Because of it, nodes will no be able to withdraw funds and make any transaction which have not been planed by the created.
@@ -22,13 +22,14 @@ By default anything is forbidden, so the contract must specify which part can be
 
 # Language Specification
 
-Uniris smart contract is designed by conditions, triggers and actions.
+ArchEthic smart contract is designed by conditions, triggers and actions.
 
 Here an example of a dummy contract which will generate a new transaction every time its receive a new transaction.
 
 ```
-condition inherit,
+condition inherit: [
   content: "Hello"
+]
 
 actions triggered_by: transaction do
    set_content "Hello"
@@ -43,15 +44,18 @@ Moreover, any time a transaction towards the contract is validated, the storage 
      Fields from the transaction data can be overrided either by a direct value or by an expression which must return a boolean. If the field from the next transaction respect this rule the next transaction will be accepted.
 
      ```
-     condition inherit,
+     condition inherit: [
        content : regex_match?("hello")
+     ]
      ```
 
   - Transaction : 
       Expression which must validate any incoming transaction towards this smart contract.
       
       ```
-      condition transaction : regex_match?(content, "Hello")
+      condition transaction: [
+        content: regex_match?("Hello")
+      ]
       ```
 
 - Actions: 
