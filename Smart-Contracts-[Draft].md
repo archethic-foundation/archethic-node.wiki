@@ -72,5 +72,5 @@ Moreover, any time a transaction towards the contract is validated, the storage 
    ```
   
    Some trigger can define some additional parameters:
-- datetime trigger require a unix timestamp to determine when a transaction must be initiated.
-- interval trigger require a cron like interval (ie: 0 * 0 0 0 0)
+    - datetime trigger require a unix timestamp to determine when a transaction must be initiated.
+    - interval trigger require a cron like interval (ie: 0 * 0 0 0 0)
