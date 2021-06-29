@@ -1,7 +1,7 @@
 # NFT (Non Financial Token)
 
 Non financial transactions are huge part of the transactions today and was the humanity’s oldest way to exchange good and services.
-NFTs are unitis of value whose value exists only between a sender and a receiver.
+NFTs are units of value whose value exists only between a sender and a receiver.
 
 - a neighbor is lending his drill agains one hour of gardening
 - a country that organizes elections want to offer discount on public services to voters
