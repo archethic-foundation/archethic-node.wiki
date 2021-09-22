@@ -6,7 +6,7 @@
 
 ## 0.12.0
 
-[New Feature] BeaconChain explorer is introduced 
+[Feature] BeaconChain explorer is introduced 
 
 ## 0.11.7
 
