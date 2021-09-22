@@ -16,6 +16,8 @@
 
 [Fix] OracleChain pagination
 
+## 0.11.5
+
 [Improvement] Bring more real time feature to the OracleChain explorer
 
 ## 0.11.4
