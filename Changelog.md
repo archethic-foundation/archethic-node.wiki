@@ -6,8 +6,14 @@
 
 ## 0.12.0
 
-[Feature] BeaconChain explorer is introduced 
+[New Feature] BeaconChain explorer is introduced 
 
 ## 0.11.7
 
 [Fix] Resolve performance issue by using ETS to avoid bottleneck during TPM calls
+
+## 0.11.6
+
+[Fix] OracleChain pagination
+
+[Improvement] Bring more real time feature to the OracleChain explorer
