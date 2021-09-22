@@ -1,6 +1,7 @@
 ## 0.12.1
 
 [Fix] Ensure the self repair to catch missing transactions
+[Improvement] Use alpine.js to avoid backend calls for the transaction viewer
 
 ## 0.12.0
 
