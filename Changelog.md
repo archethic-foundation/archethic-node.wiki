@@ -17,3 +17,7 @@
 [Fix] OracleChain pagination
 
 [Improvement] Bring more real time feature to the OracleChain explorer
+
+## 0.11.4
+
+[Fix] Set the right API error code when transaction is not valid 
