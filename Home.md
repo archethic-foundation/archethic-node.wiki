@@ -1,1 +1,1 @@
-Welcome to the ArchEthic Network Wiki
+Welcome to the Archethic Network Wiki
